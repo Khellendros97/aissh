@@ -1,84 +1,95 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
-import { Button, Input, Card, Space, Typography, Divider, Row, Col } from "antd";
-import "./App.css";
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { Button, Layout, Menu, Space, Typography } from 'antd';
+import { SettingOutlined, HomeOutlined } from '@ant-design/icons';
+import ConfigPage from './pages/Config/ConfigPage';
+import './App.css';
 
-const { Title, Paragraph, Text } = Typography;
+const { Header, Content, Sider } = Layout;
+const { Title } = Typography;
+
+// 欢迎页面组件
+const WelcomePage: React.FC = () => {
+  return (
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      height: '100vh',
+      textAlign: 'center'
+    }}>
+      <Title level={1}>AISSH</Title>
+      <Title level={3} type="secondary">AI 增强的远程服务器管理工具</Title>
+      
+      <Space direction="vertical" size="large" style={{ marginTop: 40 }}>
+        <Button type="primary" size="large">
+          开始使用
+        </Button>
+        <Link to="/config">
+          <Button icon={<SettingOutlined />} size="large">
+            配置管理
+          </Button>
+        </Link>
+      </Space>
+    </div>
+  );
+};
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
-
   return (
-    <main className="container">
-      <Card style={{ maxWidth: 800, margin: "0 auto" }}>
-        <Title level={1}>Welcome to Tauri + React + Ant Design</Title>
+    <Router>
+      <Layout style={{ minHeight: '100vh' }}>
+        <Header style={{ 
+          background: '#001529', 
+          padding: '0 24px',
+          display: 'flex',
+          alignItems: 'center'
+        }}>
+          <Title level={3} style={{ color: 'white', margin: 0 }}>
+            AISSH
+          </Title>
+        </Header>
         
-        <Paragraph>
-          This is a demo application using <Text strong>Tauri</Text>, <Text strong>React</Text>, and <Text strong>Ant Design</Text>.
-        </Paragraph>
-
-        <Divider />
-
-        <Row gutter={[16, 16]} justify="center">
-          <Col>
-            <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">
-              <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-            </a>
-          </Col>
-          <Col>
-            <a href="https://tauri.app" target="_blank" rel="noopener noreferrer">
-              <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-            </a>
-          </Col>
-          <Col>
-            <a href="https://react.dev" target="_blank" rel="noopener noreferrer">
-              <img src={reactLogo} className="logo react" alt="React logo" />
-            </a>
-          </Col>
-        </Row>
-
-        <Paragraph style={{ textAlign: "center", marginTop: 16 }}>
-          Click on the Tauri, Vite, and React logos to learn more.
-        </Paragraph>
-
-        <Divider />
-
-        <Space direction="vertical" style={{ width: "100%" }} size="large">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              greet();
-            }}
-          >
-            <Space.Compact style={{ width: "100%" }}>
-              <Input
-                id="greet-input"
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter a name..."
-                value={name}
-                size="large"
-              />
-              <Button type="primary" htmlType="submit" size="large">
-                Greet
-              </Button>
-            </Space.Compact>
-          </form>
+        <Layout>
+          <Sider width={200} style={{ background: '#fff' }}>
+            <Menu
+              mode="inline"
+              defaultSelectedKeys={['1']}
+              style={{ height: '100%', borderRight: 0 }}
+              items={[
+                {
+                  key: '1',
+                  icon: <HomeOutlined />,
+                  label: <Link to="/">首页</Link>,
+                },
+                {
+                  key: '2',
+                  icon: <SettingOutlined />,
+                  label: <Link to="/config">配置管理</Link>,
+                },
+              ]}
+            />
+          </Sider>
           
-          {greetMsg && (
-            <Card type="inner" title="Greeting Message">
-              <Text>{greetMsg}</Text>
-            </Card>
-          )}
-        </Space>
-      </Card>
-    </main>
+          <Layout style={{ padding: '0 24px 24px' }}>
+            <Content
+              style={{
+                background: '#fff',
+                padding: 24,
+                margin: 0,
+                minHeight: 280,
+              }}
+            >
+              <Routes>
+                <Route path="/" element={<WelcomePage />} />
+                <Route path="/config" element={<ConfigPage />} />
+              </Routes>
+            </Content>
+          </Layout>
+        </Layout>
+      </Layout>
+    </Router>
   );
 }
 
