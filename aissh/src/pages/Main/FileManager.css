@@ -1,0 +1,286 @@
+.file-manager {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.file-manager-disconnected {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.disconnected-card {
+  text-align: center;
+  border: 2px dashed #d9d9d9;
+  background: #fff;
+}
+
+.disconnected-content {
+  padding: 40px 20px;
+}
+
+.file-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.file-toolbar .ant-breadcrumb {
+  flex: 1;
+}
+
+.file-toolbar .ant-space {
+  flex-shrink: 0;
+}
+
+.file-table {
+  flex: 1;
+  overflow: hidden;
+}
+
+.file-table .ant-table {
+  height: 100%;
+}
+
+.file-table .ant-table-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-table .ant-table-body {
+  flex: 1;
+  overflow: auto;
+}
+
+/* 文件列表样式 */
+.file-table .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.file-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px 16px;
+}
+
+.file-table .ant-table-tbody > tr:hover > td {
+  background: #f5f5f5;
+}
+
+.file-table .ant-table-tbody > tr > td:first-child {
+  padding-left: 16px;
+}
+
+.file-table .ant-table-tbody > tr > td:last-child {
+  padding-right: 16px;
+}
+
+/* 文件图标样式 */
+.file-table .anticon-folder {
+  color: #1890ff;
+  font-size: 16px;
+}
+
+.file-table .anticon-file {
+  color: #52c41a;
+  font-size: 16px;
+}
+
+/* 操作按钮样式 */
+.file-table .ant-btn-text {
+  color: #666;
+}
+
+.file-table .ant-btn-text:hover {
+  color: #1890ff;
+  background: rgba(24, 144, 255, 0.1);
+}
+
+/* 面包屑导航样式 */
+.file-toolbar .ant-breadcrumb ol {
+  align-items: center;
+}
+
+.file-toolbar .ant-breadcrumb .ant-breadcrumb-link {
+  display: flex;
+  align-items: center;
+}
+
+.file-toolbar .ant-breadcrumb .ant-btn {
+  padding: 0 4px;
+  height: auto;
+  border: none;
+  box-shadow: none;
+}
+
+.file-toolbar .ant-breadcrumb .ant-btn:hover {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+/* 搜索框样式 */
+.file-toolbar .ant-input-search {
+  border-radius: 6px;
+}
+
+.file-toolbar .ant-input-search .ant-input {
+  border-radius: 6px 0 0 6px;
+}
+
+.file-toolbar .ant-input-search .ant-btn {
+  border-radius: 0 6px 6px 0;
+}
+
+/* 工具栏按钮样式 */
+.file-toolbar .ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.file-toolbar .ant-btn-primary {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.file-toolbar .ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* 模态框样式 */
+.file-manager .ant-modal-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.file-manager .ant-modal-body {
+  padding: 24px;
+}
+
+.file-manager .ant-modal-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+/* 表单样式 */
+.file-manager .ant-form-item-label > label {
+  font-weight: 500;
+}
+
+.file-manager .ant-input {
+  border-radius: 6px;
+}
+
+.file-manager .ant-input:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 下拉菜单样式 */
+.file-manager .ant-dropdown-menu {
+  border-radius: 6px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 
+              0 6px 16px 0 rgba(0, 0, 0, 0.08),
+              0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+.file-manager .ant-dropdown-menu-item {
+  padding: 8px 16px;
+}
+
+.file-manager .ant-dropdown-menu-item:hover {
+  background: #f5f5f5;
+}
+
+/* 标签样式 */
+.file-manager .ant-tag {
+  border: none;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 2px 8px;
+  margin: 0;
+}
+
+/* 滚动条样式 */
+.file-table .ant-table-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.file-table .ant-table-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.file-table .ant-table-body::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.file-table .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .file-toolbar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .file-toolbar .ant-space {
+    justify-content: space-between;
+  }
+  
+  .file-table .ant-table-thead > tr > th,
+  .file-table .ant-table-tbody > tr > td {
+    padding: 8px 12px;
+  }
+  
+  .file-table .ant-table-column-has-actions {
+    min-width: 120px;
+  }
+}
+
+/* 选中行样式 */
+.file-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: #e6f7ff;
+}
+
+.file-table .ant-table-tbody > tr.ant-table-row-selected:hover > td {
+  background: #d4edff;
+}
+
+/* 加载状态样式 */
+.file-table .ant-spin-nested-loading {
+  height: 100%;
+}
+
+.file-table .ant-spin-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 空状态样式 */
+.file-table .ant-table-placeholder {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.file-table .ant-empty-description {
+  color: #999;
+}

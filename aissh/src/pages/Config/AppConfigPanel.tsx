@@ -1,17 +1,18 @@
-import React from 'react';
-import { 
-  Form, 
-  Input, 
-  InputNumber, 
-  Select, 
-  Button, 
-  Space, 
+import React, { useState } from 'react';
+import {
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Button,
+  Space,
   Card,
   Switch,
   Divider,
   Typography,
   Row,
-  Col
+  Col,
+  message
 } from 'antd';
 import { useConfigStore } from '../../stores/configStore';
 
@@ -20,17 +21,29 @@ const { Title } = Typography;
 const AppConfigPanel: React.FC = () => {
   const { appConfig, actions } = useConfigStore();
   const [form] = Form.useForm();
+  const [saving, setSaving] = useState(false);
+  const [messageApi, contextHolder] = message.useMessage();
 
   const handleSave = async (values: any) => {
+    console.log('handleSave called with values:', values);
     try {
+      setSaving(true);
+      console.log('Calling updateAppConfig...');
       await actions.updateAppConfig(values);
+      console.log('updateAppConfig completed successfully');
+      messageApi.success('应用设置保存成功');
     } catch (error) {
       console.error('Failed to update app config:', error);
+      messageApi.error('应用设置保存失败，请重试');
+    } finally {
+      setSaving(false);
+      console.log('handleSave completed');
     }
   };
 
   return (
     <div className="app-config-panel">
+      {contextHolder}
       <Form
         form={form}
         layout="vertical"
@@ -201,11 +214,16 @@ const AppConfigPanel: React.FC = () => {
 
         <Form.Item>
           <Space>
-            <Button type="primary" htmlType="submit">
+            <Button
+              type="primary"
+              htmlType="submit"
+              loading={saving}
+            >
               保存设置
             </Button>
-            <Button 
+            <Button
               onClick={() => form.resetFields()}
+              disabled={saving}
             >
               重置
             </Button>

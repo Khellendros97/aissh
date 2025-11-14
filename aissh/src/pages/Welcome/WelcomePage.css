@@ -1,0 +1,393 @@
+.welcome-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-header {
+  padding: 60px 40px 40px;
+  text-align: center;
+  color: white;
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.app-title {
+  color: white !important;
+  font-size: 4rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 16px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 300 !important;
+  margin-bottom: 24px !important;
+}
+
+.app-description {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto !important;
+  line-height: 1.6;
+}
+
+.welcome-content {
+  flex: 1;
+  padding: 0 40px 60px;
+  display: flex;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.quick-actions {
+  flex: 0 0 300px;
+}
+
+.actions-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.actions-card .ant-card-body {
+  padding: 24px;
+}
+
+.server-list {
+  flex: 1;
+}
+
+.servers-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.servers-card .ant-card-head {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 20px 24px;
+}
+
+.servers-card .ant-card-body {
+  padding: 24px;
+}
+
+.servers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.server-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.server-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.server-card.current-server {
+  border-color: #1890ff;
+  box-shadow: 0 2px 12px rgba(24, 144, 255, 0.2);
+}
+
+.server-card .ant-card-body {
+  padding: 20px;
+}
+
+.server-card .ant-card-actions {
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+}
+
+.server-card .ant-card-actions > li {
+  margin: 8px 0;
+}
+
+.server-card .ant-card-actions .ant-btn {
+  border: none;
+  color: #666;
+  padding: 4px 8px;
+}
+
+.server-card .ant-card-actions .ant-btn:hover {
+  color: #1890ff;
+  background: rgba(24, 144, 255, 0.1);
+}
+
+.server-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.server-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.server-name {
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-tag {
+  border: none;
+  font-size: 10px;
+  padding: 1px 6px;
+  margin: 0;
+}
+
+.status-tag {
+  border: none;
+  font-size: 10px;
+  padding: 2px 8px;
+  margin: 0;
+}
+
+.server-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+/* 模态框样式 */
+.welcome-page .ant-modal-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 24px;
+  border-radius: 8px 8px 0 0;
+}
+
+.welcome-page .ant-modal-body {
+  padding: 24px;
+}
+
+.welcome-page .ant-modal-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+  border-radius: 0 0 8px 8px;
+}
+
+.welcome-page .ant-form-item-label > label {
+  font-weight: 500;
+  color: #333;
+}
+
+.welcome-page .ant-input,
+.welcome-page .ant-input-password,
+.welcome-page .ant-select-selector {
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+}
+
+.welcome-page .ant-input:focus,
+.welcome-page .ant-input-password:focus,
+.welcome-page .ant-select-focused .ant-select-selector {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 空状态样式 */
+.welcome-page .ant-empty {
+  padding: 40px 0;
+}
+
+.welcome-page .ant-empty-image {
+  margin-bottom: 16px;
+}
+
+.welcome-page .ant-empty-description {
+  color: #999;
+  margin-bottom: 16px;
+}
+
+/* 按钮样式 */
+.welcome-page .ant-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  height: auto;
+  padding: 8px 16px;
+}
+
+.welcome-page .ant-btn-primary {
+  background: #1890ff;
+  border-color: #1890ff;
+  box-shadow: 0 2px 4px rgba(24, 144, 255, 0.2);
+}
+
+.welcome-page .ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+  box-shadow: 0 4px 8px rgba(24, 144, 255, 0.3);
+}
+
+.welcome-page .ant-btn-lg {
+  padding: 12px 24px;
+  font-size: 16px;
+  height: auto;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .welcome-content {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .quick-actions {
+    flex: none;
+  }
+  
+  .servers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-header {
+    padding: 40px 20px 20px;
+  }
+  
+  .app-title {
+    font-size: 3rem !important;
+  }
+  
+  .welcome-content {
+    padding: 0 20px 40px;
+  }
+  
+  .servers-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .server-card .ant-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .server-card .ant-card-actions > li {
+    flex: 1;
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 2.5rem !important;
+  }
+  
+  .app-subtitle {
+    font-size: 1.2rem !important;
+  }
+  
+  .welcome-header {
+    padding: 30px 16px 16px;
+  }
+  
+  .welcome-content {
+    padding: 0 16px 30px;
+  }
+}
+
+/* 加载状态 */
+.welcome-page .ant-btn-loading {
+  opacity: 0.7;
+}
+
+/* 卡片标题样式 */
+.servers-card .ant-card-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 标签样式 */
+.welcome-page .ant-tag {
+  border: none;
+  border-radius: 12px;
+  font-size: 11px;
+  padding: 2px 8px;
+  margin: 0;
+}
+
+/* 滚动条样式 */
+.servers-card .ant-card-body {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.servers-card .ant-card-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.servers-card .ant-card-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.servers-card .ant-card-body::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.servers-card .ant-card-body::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-header,
+.quick-actions,
+.servers-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.quick-actions {
+  animation-delay: 0.1s;
+}
+
+.servers-card {
+  animation-delay: 0.2s;
+}
+
+.server-card {
+  animation: fadeInUp 0.4s ease-out;
+}

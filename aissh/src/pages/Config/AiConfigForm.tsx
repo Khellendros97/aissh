@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
-import { 
-  Form, 
-  Input, 
-  InputNumber, 
-  Select, 
-  Button, 
-  Space, 
+import {
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Button,
+  Space,
   message,
   Divider,
-  Alert 
+  Alert,
+  Slider,
+  Row,
+  Col
 } from 'antd';
 import { AiConfig } from '../../types/ai';
 import { generateId } from '../../types';
@@ -29,6 +32,7 @@ const AiConfigForm: React.FC<AiConfigFormProps> = ({
   const [form] = Form.useForm();
   const [testing, setTesting] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [temperature, setTemperature] = useState(config?.temperature || 0.7);
 
   const handleTest = async () => {
     try {
@@ -137,13 +141,43 @@ const AiConfigForm: React.FC<AiConfigFormProps> = ({
           { type: 'number', min: 0, max: 2, message: '温度值必须在 0.0 到 2.0 之间' }
         ]}
       >
-        <InputNumber 
-          min={0} 
-          max={2} 
-          step={0.1}
-          style={{ width: '100%' }}
-          placeholder="默认：0.7"
-        />
+        <Row gutter={16}>
+          <Col span={16}>
+            <Slider
+              min={0}
+              max={2}
+              step={0.1}
+              value={temperature}
+              onChange={(value) => {
+                setTemperature(value);
+                form.setFieldValue('temperature', value);
+              }}
+              marks={{
+                0: '0.0',
+                0.5: '0.5',
+                1: '1.0',
+                1.5: '1.5',
+                2: '2.0'
+              }}
+            />
+          </Col>
+          <Col span={8}>
+            <InputNumber
+              min={0}
+              max={2}
+              step={0.1}
+              style={{ width: '100%' }}
+              value={temperature}
+              onChange={(value) => {
+                if (value !== null) {
+                  setTemperature(value);
+                  form.setFieldValue('temperature', value);
+                }
+              }}
+              placeholder="0.7"
+            />
+          </Col>
+        </Row>
       </Form.Item>
 
       <Form.Item

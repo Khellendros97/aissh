@@ -16,6 +16,8 @@ export interface AppConfig {
   loggingLevel: 'debug' | 'info' | 'warn' | 'error';
   maxFileSize: string;
   retentionDays: number;
+  currentSshConfigId?: string;
+  currentAiConfigId?: string;
 }
 
 // 当前配置

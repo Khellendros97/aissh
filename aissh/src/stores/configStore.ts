@@ -41,6 +41,33 @@ const defaultAppConfig: AppConfig = {
   retentionDays: 30,
 };
 
+// localStorage 键名
+const SSH_CONFIGS_KEY = 'aissh_ssh_configs';
+const AI_CONFIGS_KEY = 'aissh_ai_configs';
+const APP_CONFIG_KEY = 'aissh_app_config';
+
+// 使用 localStorage 作为持久化方案
+function loadConfigFromStorage<T>(key: string, defaultValue: T): T {
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored) {
+      return JSON.parse(stored);
+    }
+  } catch (error) {
+    console.warn(`Failed to load config from localStorage ${key}:`, error);
+  }
+  return defaultValue;
+}
+
+function saveConfigToStorage<T>(key: string, data: T): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (error) {
+    console.error(`Failed to save config to localStorage ${key}:`, error);
+    throw error;
+  }
+}
+
 export const useConfigStore = create<ConfigState>((set, get) => ({
   sshConfigs: [],
   aiConfigs: [],
@@ -51,58 +78,25 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   actions: {
     loadConfigs: async () => {
       try {
-        // TODO: 调用后端 API 获取配置
-        // const sshConfigs = await invoke<SshConfig[]>('config_get_ssh_configs');
-        // const aiConfigs = await invoke<AiConfig[]>('config_get_ai_configs');
-        // const appConfig = await invoke<AppConfig>('config_get_app_config');
+        // 从 localStorage 加载配置
+        const sshConfigs = loadConfigFromStorage<SshConfig[]>(SSH_CONFIGS_KEY, []);
+        const aiConfigs = loadConfigFromStorage<AiConfig[]>(AI_CONFIGS_KEY, []);
+        const appConfig = loadConfigFromStorage<AppConfig>(APP_CONFIG_KEY, defaultAppConfig);
         
-        // 临时使用模拟数据
-        const sshConfigs: SshConfig[] = [
-          {
-            id: 'server-1',
-            name: '生产服务器',
-            host: '192.168.1.100',
-            port: 22,
-            username: 'admin',
-            authMethod: 'privateKey',
-            privateKeyPath: '~/.ssh/id_rsa',
-            timeout: 30,
-          },
-          {
-            id: 'server-2',
-            name: '测试服务器',
-            host: '192.168.1.101',
-            port: 22,
-            username: 'test',
-            authMethod: 'password',
-            timeout: 30,
-          },
-        ];
-        
-        const aiConfigs: AiConfig[] = [
-          {
-            id: 'openai-1',
-            name: 'OpenAI GPT-4',
-            apiUrl: 'https://api.openai.com/v1',
-            apiKey: '',
-            model: 'gpt-4',
-            temperature: 0.7,
-            maxTokens: 2000,
-            timeout: 60,
-          },
-        ];
-        
-        set({ sshConfigs, aiConfigs });
+        set({ sshConfigs, aiConfigs, appConfig });
       } catch (error) {
         console.error('Failed to load configs:', error);
+        // 如果加载失败，使用默认值
+        set({
+          sshConfigs: [],
+          aiConfigs: [],
+          appConfig: defaultAppConfig
+        });
       }
     },
     
     saveSshConfig: async (config: SshConfig) => {
       try {
-        // TODO: 调用后端 API 保存 SSH 配置
-        // await invoke('config_save_ssh_config', { config });
-        
         const { sshConfigs } = get();
         const existingIndex = sshConfigs.findIndex(c => c.id === config.id);
         
@@ -114,6 +108,9 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
           updatedConfigs = [...sshConfigs, config];
         }
         
+        // 保存到 localStorage
+        saveConfigToStorage(SSH_CONFIGS_KEY, updatedConfigs);
+        
         set({ sshConfigs: updatedConfigs });
       } catch (error) {
         console.error('Failed to save SSH config:', error);
@@ -123,9 +120,6 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     
     saveAiConfig: async (config: AiConfig) => {
       try {
-        // TODO: 调用后端 API 保存 AI 配置
-        // await invoke('config_save_ai_config', { config });
-        
         const { aiConfigs } = get();
         const existingIndex = aiConfigs.findIndex(c => c.id === config.id);
         
@@ -137,6 +131,9 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
           updatedConfigs = [...aiConfigs, config];
         }
         
+        // 保存到 localStorage
+        saveConfigToStorage(AI_CONFIGS_KEY, updatedConfigs);
+        
         set({ aiConfigs: updatedConfigs });
       } catch (error) {
         console.error('Failed to save AI config:', error);
@@ -146,13 +143,17 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     
     setCurrentSshConfig: async (configId: string) => {
       try {
-        // TODO: 调用后端 API 设置当前 SSH 配置
-        // await invoke('config_set_current_ssh', { configId });
-        
         const { sshConfigs } = get();
         const config = sshConfigs.find(c => c.id === configId);
         if (config) {
-          set({ currentSshConfig: config });
+          // 更新应用配置中的当前SSH配置
+          const { appConfig } = get();
+          const updatedAppConfig = { ...appConfig, currentSshConfigId: configId };
+          
+          // 保存应用配置
+          saveConfigToStorage(APP_CONFIG_KEY, updatedAppConfig);
+          
+          set({ currentSshConfig: config, appConfig: updatedAppConfig });
         }
       } catch (error) {
         console.error('Failed to set current SSH config:', error);
@@ -162,13 +163,17 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     
     setCurrentAiConfig: async (configId: string) => {
       try {
-        // TODO: 调用后端 API 设置当前 AI 配置
-        // await invoke('config_set_current_ai', { configId });
-        
         const { aiConfigs } = get();
         const config = aiConfigs.find(c => c.id === configId);
         if (config) {
-          set({ currentAiConfig: config });
+          // 更新应用配置中的当前AI配置
+          const { appConfig } = get();
+          const updatedAppConfig = { ...appConfig, currentAiConfigId: configId };
+          
+          // 保存应用配置
+          saveConfigToStorage(APP_CONFIG_KEY, updatedAppConfig);
+          
+          set({ currentAiConfig: config, appConfig: updatedAppConfig });
         }
       } catch (error) {
         console.error('Failed to set current AI config:', error);
@@ -206,11 +211,13 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     
     updateAppConfig: async (config: Partial<AppConfig>) => {
       try {
-        // TODO: 调用后端 API 更新应用配置
-        // await invoke('config_update_app', { config });
-        
         const { appConfig } = get();
-        set({ appConfig: { ...appConfig, ...config } });
+        const updatedAppConfig = { ...appConfig, ...config };
+        
+        // 保存应用配置
+        saveConfigToStorage(APP_CONFIG_KEY, updatedAppConfig);
+        
+        set({ appConfig: updatedAppConfig });
       } catch (error) {
         console.error('Failed to update app config:', error);
         throw error;

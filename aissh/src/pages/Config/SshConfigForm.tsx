@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Form, 
-  Input, 
-  InputNumber, 
-  Select, 
-  Button, 
-  Space, 
+import {
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Button,
+  Space,
   message,
-  Divider 
+  Divider
 } from 'antd';
+import { open } from '@tauri-apps/plugin-dialog';
 import { SshConfig, AuthMethod } from '../../types/ssh';
 import { generateId } from '../../types';
 
@@ -149,11 +150,39 @@ const SshConfigForm: React.FC<SshConfigFormProps> = ({
       {authMethod === 'privateKey' && (
         <Form.Item
           name="privateKeyPath"
-          label="私钥路径"
-          rules={[{ required: true, message: '请输入私钥文件路径' }]}
-          help="例如：~/.ssh/id_rsa 或 C:/Users/username/.ssh/id_rsa"
+          label="私钥文件"
+          rules={[{ required: true, message: '请选择私钥文件' }]}
         >
-          <Input placeholder="私钥文件完整路径" />
+          <Space.Compact style={{ width: '100%' }}>
+            <Input
+              placeholder="点击右侧按钮选择私钥文件"
+              value={form.getFieldValue('privateKeyPath')}
+              readOnly
+            />
+            <Button
+              type="primary"
+              onClick={async () => {
+                try {
+                  const selected = await open({
+                    multiple: false,
+                    filters: [{
+                      name: 'SSH Private Key',
+                      extensions: ['pem', 'key', 'ppk', 'rsa', 'dsa', 'ecdsa', 'ed25519']
+                    }]
+                  });
+                  
+                  if (selected) {
+                    form.setFieldValue('privateKeyPath', selected as string);
+                  }
+                } catch (error) {
+                  console.error('Failed to open file dialog:', error);
+                  message.error('无法打开文件选择器');
+                }
+              }}
+            >
+              选择文件
+            </Button>
+          </Space.Compact>
         </Form.Item>
       )}
 

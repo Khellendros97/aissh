@@ -1,160 +1,186 @@
-/* 全局样式 */
+/* 全局样式重置 */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: #f5f5f5;
 }
 
-/* 配置页面样式 */
-.config-page {
-  min-height: calc(100vh - 112px);
+code {
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
 }
 
-.ssh-config-panel,
-.ai-config-panel,
-.app-config-panel {
-  max-width: 100%;
+/* 全局布局样式 */
+#root {
+  height: 100vh;
 }
 
-/* 表单样式 */
-.ant-form-item-label > label {
-  font-weight: 500;
+/* Ant Design 组件样式覆盖 */
+.ant-layout {
+  background: #f5f5f5;
 }
 
-/* 列表项样式 */
-.ant-list-item {
+.ant-layout-header {
+  padding: 0 24px;
+  height: 64px;
+  line-height: 64px;
+}
+
+.ant-layout-content {
+  background: #fff;
+}
+
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px rgba(0, 0, 0, 0.03);
+}
+
+.ant-card-head {
   border-bottom: 1px solid #f0f0f0;
-  padding: 16px 0;
+  padding: 16px 24px;
 }
 
-.ant-list-item:last-child {
-  border-bottom: none;
+.ant-card-body {
+  padding: 24px;
 }
 
-/* 标签样式 */
-.ant-tag {
-  border-radius: 4px;
-  font-size: 12px;
-}
-
-/* 按钮样式 */
 .ant-btn {
   border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 .ant-btn-primary {
   background: #1890ff;
   border-color: #1890ff;
+  box-shadow: 0 2px 4px rgba(24, 144, 255, 0.2);
 }
 
-/* 卡片样式 */
-.ant-card {
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+  box-shadow: 0 4px 8px rgba(24, 144, 255, 0.3);
+  transform: translateY(-1px);
 }
 
-.ant-card-head {
-  border-bottom: 1px solid #f0f0f0;
+.ant-btn-primary:active {
+  transform: translateY(0);
 }
 
-/* 标签页样式 */
+.ant-input,
+.ant-input-password,
+.ant-select-selector {
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  transition: all 0.2s ease;
+}
+
+.ant-input:focus,
+.ant-input-password:focus,
+.ant-select-focused .ant-select-selector {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.ant-tabs {
+  color: #333;
+}
+
 .ant-tabs-tab {
   font-weight: 500;
+  padding: 12px 16px;
 }
 
 .ant-tabs-tab-active {
-  font-weight: 600;
+  color: #1890ff;
 }
 
 .ant-tabs-ink-bar {
   background: #1890ff;
 }
 
-/* 模态框样式 */
+.ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: #f5f5f5;
+}
+
+.ant-tag {
+  border: none;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 2px 8px;
+  margin: 0;
+}
+
+.ant-modal {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
 .ant-modal-header {
   border-bottom: 1px solid #f0f0f0;
+  padding: 20px 24px;
+  border-radius: 8px 8px 0 0;
+}
+
+.ant-modal-body {
+  padding: 24px;
 }
 
 .ant-modal-footer {
   border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+  border-radius: 0 0 8px 8px;
 }
 
-/* 输入框样式 */
-.ant-input,
-.ant-input-number,
-.ant-select-selector {
+.ant-form-item-label > label {
+  font-weight: 500;
+  color: #333;
+}
+
+.ant-message {
+  z-index: 9999;
+}
+
+.ant-dropdown-menu {
   border-radius: 6px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 
+              0 6px 16px 0 rgba(0, 0, 0, 0.08),
+              0 9px 28px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* 警告提示样式 */
-.ant-alert {
-  border-radius: 6px;
+.ant-dropdown-menu-item {
+  padding: 8px 16px;
+  transition: all 0.2s ease;
 }
 
-/* 分割线样式 */
-.ant-divider {
-  margin: 20px 0;
+.ant-dropdown-menu-item:hover {
+  background: #f5f5f5;
 }
 
-/* 空状态样式 */
-.ant-empty {
-  padding: 40px 0;
-}
-
-.ant-empty-image {
-  margin-bottom: 16px;
-}
-
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .config-page {
-    padding: 16px !important;
-  }
-  
-  .ant-layout-sider {
-    display: none;
-  }
-  
-  .ant-card {
-    margin-bottom: 16px;
-  }
-}
-
-/* 暗色主题支持 */
-@media (prefers-color-scheme: dark) {
-  .ant-layout-header {
-    background: #141414;
-  }
-  
-  .ant-layout-sider {
-    background: #1f1f1f;
-  }
-  
-  .ant-menu {
-    background: #1f1f1f;
-  }
-  
-  .ant-menu-item a {
-    color: rgba(255, 255, 255, 0.85);
-  }
-  
-  .ant-menu-item-selected {
-    background: #1890ff;
-  }
-  
-  .ant-menu-item-selected a {
-    color: white;
-  }
-}
-
-/* 滚动条样式 */
+/* 自定义滚动条样式 */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -174,43 +200,281 @@ body {
   background: #a8a8a8;
 }
 
-/* 动画效果 */
-.ant-btn,
-.ant-input,
-.ant-select,
-.ant-switch {
-  transition: all 0.2s ease-in-out;
+/* 代码块样式 */
+pre {
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 16px 0;
 }
 
-/* 加载状态 */
+code:not(pre code) {
+  background: #f6f8fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+  font-size: 13px;
+  color: #e74c3c;
+}
+
+/* 链接样式 */
+a {
+  color: #1890ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #40a9ff;
+  text-decoration: underline;
+}
+
+/* 加载状态样式 */
 .ant-spin-nested-loading {
-  min-height: 200px;
+  height: 100%;
 }
 
-/* 错误状态 */
-.ant-form-item-has-error .ant-input,
-.ant-form-item-has-error .ant-input:hover,
-.ant-form-item-has-error .ant-input-number,
-.ant-form-item-has-error .ant-input-number:hover {
-  border-color: #ff4d4f;
+.ant-spin-container {
+  height: 100%;
 }
 
-.ant-form-item-has-error .ant-input:focus,
-.ant-form-item-has-error .ant-input-number:focus {
-  border-color: #ff4d4f;
-  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+.ant-spin-blur {
+  opacity: 0.5;
 }
 
-/* 成功状态 */
-.ant-form-item-has-success .ant-input,
-.ant-form-item-has-success .ant-input:hover,
-.ant-form-item-has-success .ant-input-number,
-.ant-form-item-has-success .ant-input-number:hover {
-  border-color: #52c41a;
+/* 空状态样式 */
+.ant-empty {
+  padding: 40px 0;
 }
 
-.ant-form-item-has-success .ant-input:focus,
-.ant-form-item-has-success .ant-input-number:focus {
-  border-color: #52c41a;
-  box-shadow: 0 0 0 2px rgba(82, 196, 26, 0.2);
+.ant-empty-image {
+  margin-bottom: 16px;
+}
+
+.ant-empty-description {
+  color: #999;
+  margin-bottom: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .ant-layout-header {
+    padding: 0 16px;
+  }
+  
+  .ant-card-body {
+    padding: 16px;
+  }
+  
+  .ant-modal {
+    margin: 20px;
+    max-width: calc(100vw - 40px);
+  }
+  
+  .ant-modal-body {
+    padding: 16px;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 工具类 */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-1 {
+  margin-bottom: 8px;
+}
+
+.mb-2 {
+  margin-bottom: 16px;
+}
+
+.mb-3 {
+  margin-bottom: 24px;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-1 {
+  margin-top: 8px;
+}
+
+.mt-2 {
+  margin-top: 16px;
+}
+
+.mt-3 {
+  margin-top: 24px;
+}
+
+.p-0 {
+  padding: 0;
+}
+
+.p-1 {
+  padding: 8px;
+}
+
+.p-2 {
+  padding: 16px;
+}
+
+.p-3 {
+  padding: 24px;
+}
+
+/* 暗色主题支持 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #141414;
+    color: #fff;
+  }
+  
+  .ant-layout {
+    background: #141414;
+  }
+  
+  .ant-layout-content {
+    background: #141414;
+    color: #fff;
+  }
+  
+  .ant-card {
+    background: #1f1f1f;
+    border-color: #303030;
+    color: #fff;
+  }
+  
+  .ant-card-head {
+    border-bottom-color: #303030;
+    color: #fff;
+  }
+  
+  .ant-table {
+    background: #1f1f1f;
+    color: #fff;
+  }
+  
+  .ant-table-thead > tr > th {
+    background: #262626;
+    color: #fff;
+    border-bottom-color: #303030;
+  }
+  
+  .ant-table-tbody > tr > td {
+    background: #1f1f1f;
+    color: #fff;
+    border-bottom-color: #303030;
+  }
+  
+  .ant-table-tbody > tr:hover > td {
+    background: #262626;
+  }
+  
+  .ant-input,
+  .ant-input-password,
+  .ant-select-selector {
+    background: #1f1f1f;
+    border-color: #434343;
+    color: #fff;
+  }
+  
+  .ant-input::placeholder,
+  .ant-input-password::placeholder {
+    color: #8c8c8c;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .ant-layout-header,
+  .ant-btn,
+  .ant-tabs,
+  .ant-modal {
+    display: none !important;
+  }
+  
+  .ant-layout-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .ant-btn-primary {
+    background: #0050b3;
+    border-color: #0050b3;
+  }
+  
+  .ant-input:focus,
+  .ant-input-password:focus {
+    border-color: #0050b3;
+    box-shadow: 0 0 0 2px rgba(0, 80, 179, 0.2);
+  }
 }

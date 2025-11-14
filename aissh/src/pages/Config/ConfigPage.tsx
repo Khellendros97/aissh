@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Tabs, Card, message } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { Tabs, Card, message, Button, Space } from 'antd';
+import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useConfigStore } from '../../stores/configStore';
 import SshConfigPanel from './SshConfigPanel';
 import AiConfigPanel from './AiConfigPanel';
 import AppConfigPanel from './AppConfigPanel';
 
 const ConfigPage: React.FC = () => {
-  const { 
-    sshConfigs, 
-    aiConfigs, 
-    currentSshConfig, 
-    currentAiConfig, 
-    actions 
+  const navigate = useNavigate();
+  const {
+    sshConfigs,
+    aiConfigs,
+    currentSshConfig,
+    currentAiConfig,
+    actions
   } = useConfigStore();
   
   const [activeTab, setActiveTab] = useState<'ssh' | 'ai' | 'app'>('ssh');
@@ -80,8 +83,20 @@ const ConfigPage: React.FC = () => {
   return (
     <div className="config-page" style={{ padding: '24px' }}>
       <Card>
-        <Tabs 
-          activeKey={activeTab} 
+        <div style={{ marginBottom: 16 }}>
+          <Space>
+            <Button
+              type="text"
+              icon={<ArrowLeftOutlined />}
+              onClick={() => navigate('/')}
+              size="large"
+            >
+              返回首页
+            </Button>
+          </Space>
+        </div>
+        <Tabs
+          activeKey={activeTab}
           onChange={(key) => setActiveTab(key as any)}
           items={[
             {

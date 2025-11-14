@@ -1,0 +1,268 @@
+.ssh-terminal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  color: #fff;
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+.session-tabs {
+  background: #2d2d2d;
+  border-bottom: 1px solid #404040;
+}
+
+.session-tabs .ant-tabs-nav {
+  margin: 0;
+}
+
+.session-tabs .ant-tabs-tab {
+  background: #3c3c3c;
+  border: 1px solid #404040;
+  border-bottom: none;
+  color: #ccc;
+  margin-right: 4px;
+}
+
+.session-tabs .ant-tabs-tab-active {
+  background: #1e1e1e;
+  border-bottom: 1px solid #1e1e1e;
+  color: #fff;
+}
+
+.status-tag {
+  margin: 0;
+  font-size: 10px;
+  border: none;
+  padding: 1px 4px;
+}
+
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #1e1e1e;
+  line-height: 1.4;
+}
+
+.empty-output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #6a737d;
+}
+
+.command-result {
+  margin-bottom: 16px;
+  border-left: 3px solid #007acc;
+  padding-left: 12px;
+}
+
+.command-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.prompt-tag {
+  background: #007acc;
+  color: white;
+  border: none;
+  margin-right: 8px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.command-text {
+  color: #4ec9b0;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.output-section {
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.output-text {
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+}
+
+.error-section {
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(244, 67, 54, 0.1);
+  border-radius: 4px;
+  border-left: 3px solid #f44336;
+}
+
+.error-tag {
+  background: #f44336;
+  color: white;
+  border: none;
+  margin-right: 8px;
+}
+
+.error-text {
+  color: #f44336;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+}
+
+.result-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #404040;
+}
+
+.timestamp {
+  font-size: 12px;
+  color: #6a737d;
+}
+
+.exit-code {
+  border: none;
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+.command-input-area {
+  background: #2d2d2d;
+  border-top: 1px solid #404040;
+  padding: 16px;
+}
+
+.input-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.command-input {
+  flex: 1;
+  background: #3c3c3c;
+  border: 1px solid #404040;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  resize: none;
+}
+
+.command-input:focus {
+  border-color: #007acc;
+  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.2);
+}
+
+.command-input::placeholder {
+  color: #6a737d;
+}
+
+.input-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.execute-button {
+  background: #007acc;
+  border-color: #007acc;
+  font-weight: 500;
+}
+
+.execute-button:hover {
+  background: #005a9e;
+  border-color: #005a9e;
+}
+
+.clear-button,
+.copy-button {
+  background: #3c3c3c;
+  border-color: #404040;
+  color: #ccc;
+}
+
+.clear-button:hover,
+.copy-button:hover {
+  background: #4c4c4c;
+  border-color: #505050;
+  color: #fff;
+}
+
+.connection-status {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ssh-terminal-disconnected {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.disconnected-card {
+  text-align: center;
+  border: 2px dashed #d9d9d9;
+  background: #fff;
+}
+
+.disconnected-content {
+  padding: 40px 20px;
+}
+
+.connect-button {
+  margin-top: 16px;
+}
+
+/* 滚动条样式 */
+.terminal-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-output::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+.terminal-output::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+
+.terminal-output::-webkit-scrollbar-thumb:hover {
+  background: #505050;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .input-container {
+    flex-direction: column;
+  }
+  
+  .input-actions {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .command-input-area {
+    padding: 12px;
+  }
+}
+
+/* 代码高亮样式 */
+.command-text,
+.output-text {
+  font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+/* 选中文本样式 */
+.terminal-output ::selection {
+  background: #264f78;
+  color: #fff;
+}
